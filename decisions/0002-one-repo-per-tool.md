@@ -4,9 +4,9 @@ Status: Draft
 
 ## Decision
 
-<!-- A person writes this sentence, in their own words. -->
-
-> We chose **one repository per tool** to achieve **…**, accepting **…**. We'll evaluate it using **…**, and reconsider if **…** occurs.
+> We chose **one repository per tool** so that each tool stands on its own and the repository boundary keeps one tool out of another's internals, accepting that a change spanning two tools has to be coordinated across two repositories.
+>
+> If we have tickets that keep spanning multiple repositories, and we see a pattern starting to emerge that could be useful on its own, we will consider abstraction.
 
 ## Context
 
@@ -18,4 +18,6 @@ Chalkeia is a family of tools. Each tool should be useful on its own: the test i
 
 ## How we will check
 
-<!-- For example: how often does one change need coordinated edits in two repos? -->
+Tickets record which repositories they touch, so a ticket that needs changes in more than one is visible as soon as it is written. We will look at how many tickets span repositories when we add the second tool.
+
+This is a scheduled look, not a gate. The boundary itself needs no check: one tool can only use another through what it publishes.
