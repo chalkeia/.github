@@ -6,7 +6,7 @@ Status: Draft
 
 > We chose **one repository per tool** so that each tool stands on its own and the repository boundary keeps one tool out of another's internals, accepting that a change spanning two tools has to be coordinated across two repositories.
 >
-> If we have tickets that keep spanning multiple repositories, and we see a pattern starting to emerge that could be useful on its own, we will consider abstraction.
+> If we have tickets that keep spanning multiple repositories, and we see a pattern starting to emerge that could be useful on its own, we will consider abstraction. If no such pattern emerges, that would be an argument that we took abstraction too far, and those tools may belong together.
 
 ## Context
 
