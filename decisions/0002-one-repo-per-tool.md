@@ -1,6 +1,6 @@
 # 0002: One repository per tool
 
-Status: Draft
+Status: Accepted
 
 ## Decision
 

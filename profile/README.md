@@ -2,6 +2,8 @@
 
 Small, composable tools for building software with agents. Use one, or all of them.
 
+The backbone and main tools to build what you want, the way you want.
+
 The name comes from the Chalkeia, the Athenian festival of Hephaestus and Athena Ergane, the patrons of craftsmen.
 
 ## What we hold to
