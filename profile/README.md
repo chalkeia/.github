@@ -29,9 +29,11 @@ The tools are written in Rust and hold all the logic. They work with any agent, 
 
 ## Tools
 
-| Tool | What it does | Status |
+| Piece | What it does | Status |
 |---|---|---|
-| `tickets` | A standalone ticket system | Planned |
+| Tickets | The record of work and its states. Stands alone. | Planned |
+| The factory | The runtime that moves a ticket through its lifecycle | Planned |
+| Skills | The workflows an agent follows for planning, implementing and reviewing | Planned |
 
 ## Status
 
