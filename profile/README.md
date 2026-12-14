@@ -1,0 +1,38 @@
+# Chalkeia
+
+Small, composable tools for building software with agents. Use one, or all of them.
+
+The name comes from the Chalkeia, the Athenian festival of Hephaestus and Athena Ergane, the patrons of craftsmen.
+
+## What we hold to
+
+- **Spend resources deliberately.** Each tool has performance and memory budgets, and tests enforce them.
+- **State the tradeoffs.** Consequential decisions are written down with what we chose and what it cost.
+- **Make claims testable, then test them.**
+- **A person can explain it.** A person writes the reason for every consequential decision.
+
+The full page is [PRINCIPLES.md](https://github.com/chalkeia/.github/blob/main/PRINCIPLES.md).
+
+## How the pieces fit
+
+```mermaid
+flowchart TD
+    person[Person] -->|plans and writes the decision sentence| ticket[Ticket with linked decisions]
+    ticket --> agent[Any agent, through a thin adapter]
+    agent -->|calls| tools[Chalkeia tools: Rust binaries]
+    person -->|or calls directly| tools
+    tools --> change[Change to a repo]
+    change --> ci[Continuous integration: budget tests and decision record check]
+```
+
+The tools are written in Rust and hold all the logic. They work with any agent, or with none. Adapters for specific agents only translate that agent's events into calls to the tools.
+
+## Tools
+
+| Tool | What it does | Status |
+|---|---|---|
+| `tickets` | A standalone ticket system | Planned |
+
+## Status
+
+Early. The principles and the first decisions are written. The first tool is being planned.
