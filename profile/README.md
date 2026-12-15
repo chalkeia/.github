@@ -10,7 +10,7 @@ The name comes from the Chalkeia, the Athenian festival of Hephaestus and Athena
 
 - **Spend resources deliberately.** Each tool has performance and memory budgets, and tests enforce them.
 - **State the tradeoffs.** Consequential decisions are written down with what we chose and what it cost.
-- **Make claims testable, then test them.**
+- **Make claims testable, then test them.** We lean on observability: each tool reports what it does and what it costs.
 - **A person can explain it.** A person writes the reason for every consequential decision.
 
 The full page is [PRINCIPLES.md](https://github.com/chalkeia/.github/blob/main/PRINCIPLES.md).

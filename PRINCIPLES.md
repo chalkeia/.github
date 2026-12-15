@@ -2,7 +2,7 @@
 
 Chalkeia is a family of small, composable tools for building software with agents. Every tool in the family is held to the commitments on this page.
 
-Writing code has become cheap. Running it, maintaining it and understanding it have not. We are responsible for what our software costs and for being able to explain it.
+Writing code has become cheap. Running it, maintaining it and understanding it have not. We are responsible for what our software costs and for being able to explain it. We call that stewardship.
 
 ## 1. Spend resources deliberately
 
@@ -15,6 +15,8 @@ A consequential decision names the problem, the alternatives we considered, the 
 ## 3. Make claims testable, then test them
 
 "Fast" is not a claim. A claim names a workload, a threshold and a way to measure it, for example: "creating a ticket allocates at most N times". Our values are commitments. Our predictions can be wrong, and we build the means to find out.
+
+We lean on observability to find out. Each tool reports what it does and what it costs: time, memory, and for work done by agents, the tokens spent and how much of the input was read from cache. A budget is only as good as the measurement behind it. Observability has a cost of its own, and we count that too.
 
 ## A person can explain it
 
