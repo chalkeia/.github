@@ -27,15 +27,15 @@ flowchart TD
     change --> ci[Continuous integration: budget tests and decision record check]
 ```
 
-The tools are written in Rust and hold the mechanics. They work with any agent, or with none. Skills hold the workflow, which each team tailors to its own systems.
+The tools are written in Rust and hold the mechanics. They work with any agent, or with none. The factory runs workflows that each team defines in files and tailors to its own systems. Skills guide the agent inside a session.
 
 ## Tools
 
 | Piece | What it does | Status |
 |---|---|---|
 | Tickets | The record of work and its states. Stands alone. | Planned |
-| The factory | The runtime that moves a ticket through its lifecycle | Planned |
-| Skills | The workflows an agent follows for planning, implementing and reviewing | Planned |
+| The factory | The runtime that moves a ticket through its lifecycle, following a workflow file | Planned |
+| Skills | What guides the agent inside a session, once a step hands it work | Planned |
 
 ## Status
 
