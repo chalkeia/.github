@@ -1,6 +1,14 @@
-# 0002: One repository per tool
+---
+title: "Decision: one repository per tool"
+type: decision
+status: accepted
+created: 2026-12-13
+decided: 2026-12-14
+decided_by: founder
+labels: [repositories, boundaries, structure]
+---
 
-Status: Accepted
+# Decision: one repository per tool
 
 ## Decision
 
@@ -20,12 +28,24 @@ We plan three pieces, and they depend on each other in one direction only:
 
 Those three are composable and practical, and we do not need more. If we are going to abstract further, we should have a great reason. Adding a tool to the family is a consequential decision and needs its own record.
 
-## Alternatives considered
+## Rationale
+
+A repository boundary enforces itself. One tool can only use another through what it publishes, because the other tool's internals are not there to reach into. Each repository is also a self-contained thing with its own README, versions and releases.
+
+## Alternatives Considered
 
 - **One monorepo with a package per tool.** Changes that span tools are easier, shared tooling is simpler and all versions can move together. But boundaries are easier to blur, because one tool can reach into another's internals, and the result reads as one project instead of a family.
 
-## How we will check
+## Consequences
+
+Costs we accept:
+
+- A change that spans two tools has to be coordinated across two repositories.
+- Shared setup, such as lint and test configuration, is repeated in each repository.
+- Versions do not move together.
+
+## How We Will Check
 
 Tickets record which repositories they touch, so a ticket that needs changes in more than one is visible as soon as it is written. We will look at how many tickets span repositories when we add the second tool.
 
-This is a scheduled look, not a gate. The boundary itself needs no check: one tool can only use another through what it publishes.
+This is a scheduled look, not a gate. The boundary itself needs no check.

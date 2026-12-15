@@ -20,14 +20,14 @@ The full page is [PRINCIPLES.md](https://github.com/chalkeia/.github/blob/main/P
 ```mermaid
 flowchart TD
     person[Person] -->|plans and writes the decision sentence| ticket[Ticket with linked decisions]
-    ticket --> agent[Any agent, through a thin adapter]
+    ticket --> agent[Any agent, following skills]
     agent -->|calls| tools[Chalkeia tools: Rust binaries]
     person -->|or calls directly| tools
     tools --> change[Change to a repo]
     change --> ci[Continuous integration: budget tests and decision record check]
 ```
 
-The tools are written in Rust and hold all the logic. They work with any agent, or with none. Adapters for specific agents only translate that agent's events into calls to the tools.
+The tools are written in Rust and hold the mechanics. They work with any agent, or with none. Skills hold the workflow, which each team tailors to its own systems.
 
 ## Tools
 
