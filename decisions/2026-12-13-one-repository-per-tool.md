@@ -12,7 +12,7 @@ labels: [repositories, boundaries, structure]
 
 ## Decision
 
-> We chose **one repository per tool** so that each tool stands on its own and the repository boundary keeps one tool out of another's internals, accepting that a change spanning two tools has to be coordinated across two repositories.
+> We chose **one repository per tool** so that each tool stands on its own and the repository boundary keeps one tool's code out of another's, accepting that a change spanning two tools has to be coordinated across two repositories.
 >
 > If we have tickets that keep spanning multiple repositories, and we see a pattern starting to emerge that could be useful on its own, we will consider abstraction. If no such pattern emerges, that would be an argument that we took abstraction too far, and those tools may belong together.
 
@@ -30,7 +30,9 @@ Those three are composable and practical, and we do not need more. If we are goi
 
 ## Rationale
 
-A repository boundary enforces itself. One tool can only use another through what it publishes, because the other tool's internals are not there to reach into. Each repository is also a self-contained thing with its own README, versions and releases.
+A repository boundary keeps one tool from calling another's code directly, because that code is not there to reach into. It does not stop one tool from quietly relying on another's file layout, on fields nobody documented, or on releases that have to move together. Separate repositories are how we package the tools. Whether the tools are truly independent is something only tests can show, and those are listed below.
+
+Each repository is also a self-contained thing with its own README, versions and releases.
 
 ## Alternatives Considered
 
@@ -42,10 +44,19 @@ Costs we accept:
 
 - A change that spans two tools has to be coordinated across two repositories.
 - Shared setup, such as lint and test configuration, is repeated in each repository.
-- Versions do not move together.
+- Versions do not move together, so tools can fall out of step. Each tool has to state which versions of the ticket contract it works with, and keeping them compatible is work we budget for.
 
 ## How We Will Check
 
 Tickets record which repositories they touch, so a ticket that needs changes in more than one is visible as soon as it is written. We will look at how many tickets span repositories when we add the second tool.
 
-This is a scheduled look, not a gate. The boundary itself needs no check.
+That is a scheduled look, not a gate.
+
+The boundary itself does need checking. Each of these is a test that runs in continuous integration:
+
+- **The ticket tool stands alone.** Its tests run with no other Chalkeia tool installed.
+- **The factory uses only the published ticket contract.** Its tests also run against a second, minimal stand-in that implements the contract and nothing more. If the factory relies on anything the contract does not state, those tests fail.
+
+## Amendments
+
+- **2026-12-15:** An outside review pointed out that this record overstated what a repository boundary enforces. Separate repositories can still depend on each other in ways nobody wrote down. We narrowed the claim in the decision sentence and the rationale, added the cost of keeping versions compatible, and added substitution tests as the check. The decision itself is unchanged.
