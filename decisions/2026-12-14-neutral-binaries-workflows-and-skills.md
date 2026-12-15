@@ -1,9 +1,9 @@
 ---
 title: "Decision: neutral binaries; the runtime runs workflows, skills guide the agent in a session"
 type: decision
-status: proposed
+status: accepted
 created: 2026-12-14
-decided:
+decided: 2026-12-15
 decided_by: founder
 labels: [binaries, runtime, workflows, skills, agents]
 ---
