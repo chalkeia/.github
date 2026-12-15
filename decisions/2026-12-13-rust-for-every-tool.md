@@ -39,7 +39,7 @@ Second, working with a strict compiler used to cost a developer a lot of time. A
 
 ## Alternatives Considered
 
-- **Ruby.** It is the language we typically use, so it would be the fastest to write and the easiest to maintain today. But a Ruby tool needs a Ruby runtime installed wherever it runs, starts more slowly and uses more memory than a compiled binary.
+- **Ruby.** It is the language we typically use, so it would be the fastest to write and the easiest to maintain today. But a Ruby tool needs a Ruby runtime installed wherever it runs. We also expect a compiled binary to start faster and use less memory, though we have not measured that.
 - **Ruby with a type checker and linters added.** These can catch some of the same mistakes. But each one is a dependency to choose, configure and keep current, and coverage is partial.
 
 ## Why this differs from our earlier decision
@@ -66,5 +66,9 @@ Costs we accept:
 
 ## How We Will Check
 
-- **The product:** each tool states its own performance and memory budgets, and tests enforce them. We do not rebuild and measure a Ruby version of each tool for comparison. The general efficiency gap between compiled Rust and interpreted Ruby is already well documented in published benchmarks, and repeating that work would not change this decision.
+- **The product:** each tool states its own performance and memory budgets, and tests enforce them. We do not rebuild and measure a Ruby version of each tool for comparison. Speed is not why we chose Rust. The reasons are a binary that anyone can install without a language runtime, and rules that the compiler enforces. We have not measured Rust against our own Ruby code, and we make no claim about how much faster or lighter it is.
 - **The loop:** its own trend over time, in median cost, shell calls and cache-read tokens per ticket. We do not compare the Rust loop with the Ruby loop. A slower loop that ships fewer bugs can cost less overall, and that cannot be measured fairly side by side.
+
+## Amendments
+
+- **2026-12-15:** An outside review pointed out that this record leaned on published benchmarks we had not checked, which sits badly with our principle that claims are tested. We removed that appeal and the unmeasured comparison under Alternatives Considered, and said plainly that speed is not the reason for the choice. The decision itself is unchanged.
