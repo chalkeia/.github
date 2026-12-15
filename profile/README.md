@@ -1,5 +1,9 @@
 # Chalkeia
 
+![Three figures at work in the style of an ancient mosaic: one grips a red bar with tongs, one raises a hammer over a bronze disc, one spins blue thread from a distaff.](images/held-struck-spun.jpg)
+
+*Held, Struck, Spun.* A generated image in the manner of an ancient mosaic. It is not an ancient work.
+
 Small, composable tools for building software with agents. Use one, or all of them.
 
 The backbone and main tools to build what you want, the way you want.
