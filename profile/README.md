@@ -44,3 +44,7 @@ The tools are written in Rust and hold the mechanics. They work with any agent, 
 ## Status
 
 Early. The principles and the first decisions are written. The first tool is being planned.
+
+## License
+
+The writing in the [organization repository](https://github.com/chalkeia/.github), including the principles and decision records, is © 2026 Yianna Kokalas and licensed under [CC BY 4.0](https://github.com/chalkeia/.github/blob/main/LICENSE). You may reuse it with credit. Each tool carries its own license for its code.
