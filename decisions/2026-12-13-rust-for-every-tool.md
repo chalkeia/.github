@@ -14,7 +14,7 @@ labels: [language, rust, tech-stack]
 
 > We are going with **Rust** for the type safety and efficiency. We no longer have the developer churn of fighting a compiler, because we can rely on AI for that. That does add friction to the agent's review-and-fix loop, but it is offset by catching locally the bugs that would otherwise surface in production. The agent also won't have to review for things like missing values, since the compiler catches them before the tests run.
 >
-> We'll evaluate it using each tool's own performance and memory budgets, and the loop's own trend over time. We'll reconsider if the fix cycle is grossly worse, meaning tickets routinely fail to converge within the fix-cycle limit.
+> We'll evaluate it using each tool's own performance and memory budgets, and the loop's own trend over time. We'll reconsider if the fix cycle is grossly worse, meaning tasks routinely fail to converge within the fix-cycle limit.
 
 ## What was not decided
 
@@ -60,14 +60,14 @@ Two of those earlier costs still apply, and they are listed below.
 Costs we accept:
 
 - **Rust is new to us.** Review is slower and there is a learning curve. We read every line that merges and keep early code plain.
-- **We are rewriting a working system.** The Ruby version has run thousands of tickets. The rewrite has to earn its place, and until it does the Ruby version keeps running.
+- **We are rewriting a working system.** The Ruby version has run thousands of tasks. The rewrite has to earn its place, and until it does the Ruby version keeps running.
 - **One person now maintains two languages:** Ruby for existing applications and Rust for Chalkeia.
 - **Agents can burn tokens looping on compile errors.** We treat the review-and-fix cycle as a workflow design problem, and we have solved it once already for Ruby.
 
 ## How We Will Check
 
 - **The product:** each tool states its own performance and memory budgets, and tests enforce them. We do not rebuild and measure a Ruby version of each tool for comparison. Speed is not why we chose Rust. The reasons are a binary that anyone can install without a language runtime, and rules that the compiler enforces. We have not measured Rust against our own Ruby code, and we make no claim about how much faster or lighter it is.
-- **The loop:** its own trend over time, in median cost, shell calls and cache-read tokens per ticket. We do not compare the Rust loop with the Ruby loop. A slower loop that ships fewer bugs can cost less overall, and that cannot be measured fairly side by side.
+- **The loop:** its own trend over time, in median cost, shell calls and cache-read tokens per task. We do not compare the Rust loop with the Ruby loop. A slower loop that ships fewer bugs can cost less overall, and that cannot be measured fairly side by side.
 
 ## Amendments
 

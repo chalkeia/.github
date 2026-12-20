@@ -23,8 +23,8 @@ The full page is [PRINCIPLES.md](https://github.com/chalkeia/.github/blob/main/P
 
 ```mermaid
 flowchart TD
-    person[Person] -->|plans and writes the decision sentence| ticket[Ticket with linked decisions]
-    ticket --> agent[Any agent, following skills]
+    person[Person] -->|plans and writes the decision sentence| task[Task with linked decisions]
+    task --> agent[Any agent, following skills]
     agent -->|calls| tools[Chalkeia tools: Rust binaries]
     person -->|or calls directly| tools
     tools --> change[Change to a repo]
@@ -37,8 +37,8 @@ The tools are written in Rust and hold the mechanics. They work with any agent, 
 
 | Piece | What it does | Status |
 |---|---|---|
-| Tickets | The record of work and its states. Stands alone. | Planned |
-| The factory | The runtime that moves a ticket through its lifecycle, following a workflow file | Planned |
+| Tasks | The record of work and its states. Stands alone. | Planned |
+| The factory | The runtime that moves a task through its lifecycle, following a workflow file | Planned |
 | Skills | What guides the agent inside a session, once a step hands it work | Planned |
 
 ## Status

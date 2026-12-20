@@ -14,7 +14,7 @@ A consequential decision names the problem, the alternatives we considered, the 
 
 ## 3. Make claims testable, then test them
 
-"Fast" is not a claim. A claim names a workload, a threshold and a way to measure it, for example: "creating a ticket allocates at most N times". Our values are commitments. Our predictions can be wrong, and we build the means to find out.
+"Fast" is not a claim. A claim names a workload, a threshold and a way to measure it, for example: "creating a task allocates at most N times". Our values are commitments. Our predictions can be wrong, and we build the means to find out.
 
 We lean on observability to find out. Each tool reports what it does and what it costs: time, memory, and for work done by agents, the tokens spent and how much of the input was read from cache. A budget is only as good as the measurement behind it. Observability has a cost of its own, and we count that too.
 
